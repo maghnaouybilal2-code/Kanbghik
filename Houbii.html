@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>09/03 — أحبك كثيراً ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-dark: #14080e;
+      --bg-mid: #280d1a;
+      --rose: #ff4d8d;
+      --rose-soft: #ff9ebb;
+      --gold: #ffd27d;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text-main: #fff7fa;
+      --text-muted: #f2c9d8;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3c1125 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 110, 160, 0.22);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: rgba(255, 77, 141, 0.16);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      color: var(--rose-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1.lock-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.1rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .lock-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .pin-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .pin-box {
+      width: 56px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .pin-box:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff4d8d 0%, #d9266d 100%);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(217, 38, 109, 0.4);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-unlock:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      min-height: 24px;
+      margin-top: 12px;
+      color: #ff85a8;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    #giftContent {
+      display: none;
+      text-align: right;
+    }
+
+    .gift-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .gift-header h2 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 22px 20px;
+      line-height: 2.05;
+      font-size: 1.06rem;
+      color: var(--text-main);
+    }
+
+    .message-box p {
+      margin-bottom: 14px;
+    }
+
+    .message-box p.memory-line {
+      color: var(--rose-soft);
+      font-weight: 700;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .photos-section {
+      margin-top: 26px;
+    }
+
+    .photos-title {
+      text-align: center;
+      color: var(--rose-soft);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(20, 8, 14, 0.85);
+    }
+
+    .footer-love {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--rose-soft);
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="container">
+    <div class="card" id="lockScreen">
+      <div class="date-badge">09 / 03 ♡</div>
+      <h1 class="lock-title">مفتاح القلب</h1>
+      <p class="lock-subtitle">أدخلي يوم عيد حبنا (4 أرقام) لفتح رسالتي وصورنا</p>
+
+      <div class="pin-inputs" id="pinInputs">
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-box" aria-label="الرقم الأول" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-box" aria-label="الرقم الثاني" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-box" aria-label="الرقم الثالث" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-box" aria-label="الرقم الرابع" />
+      </div>
+
+      <button type="button" class="btn-unlock" onclick="checkPin()">افتح الهدية ♡</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div class="card" id="giftContent">
+      <div class="gift-header">
+        <div class="date-badge">09 / 03 — عيد حبنا</div>
+        <h2>إلى حبيبتي وحياتي</h2>
+      </div>
+
+      <div class="message-box">
+        <p>أحبك جداً، وأنتِ حياتي كلها. لن أترككِ ولا مرة وحدكِ، فأنتِ لي دائماً وللأبد.</p>
+        <p>أعشقكِ كثيراً للغاية، ولا أستطيع انتظار اللحظة التي نصبح فيها زوجين، ولنا أطفال، ولنا عائلة ومنزل، ونحقق أحلامنا معاً.</p>
+        <p class="memory-line">هل تتذكرين هذه اللحظات؟ فأنا أتذكرها كأنني ما زلت أعيشها.</p>
+        <p>أنا أحبكِ كثيراً كثيراً، وأحبكِ جداً.</p>
+      </div>
+
+      <div class="photos-section">
+        <div class="photos-title">لحظاتنا التي لا تُنسى ♡</div>
+        <div class="photos-grid">
+          <div class="photo-card" onclick="openLightbox('photo1.jpg')">
+            <img src="photo1.jpg" alt="لحظة 1" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo1.jpg</div>
+          </div>
+          <div class="photo-card" onclick="openLightbox('photo2.jpg')">
+            <img src="photo2.jpg" alt="لحظة 2" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo2.jpg</div>
+          </div>
+          <div class="photo-card" onclick="openLightbox('photo3.jpg')">
+            <img src="photo3.jpg" alt="لحظة 3" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo3.jpg</div>
+          </div>
+          <div class="photo-card" onclick="openLightbox('photo4.jpg')">
+            <img src="photo4.jpg" alt="لحظة 4" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo4.jpg</div>
+          </div>
+          <div class="photo-card" onclick="openLightbox('photo5.jpg')">
+            <img src="photo5.jpg" alt="لحظة 5" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo5.jpg</div>
+          </div>
+          <div class="photo-card" onclick="openLightbox('photo6.jpg')">
+            <img src="photo6.jpg" alt="لحظة 6" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="photo-fallback" style="display:none;">ارفع الصورة باسم<br />photo6.jpg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-love">دائماً وأبداً معكِ ♡</div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة" />
+  </div>
+
+  <script>
+    const CORRECT_PIN = "0903";
+    const boxes = Array.from(document.querySelectorAll(".pin-box"));
+    const errorMsg = document.getElementById("errorMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const giftContent = document.getElementById("giftContent");
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener("input", (e) => {
+        const val = e.target.value.replace(/\D/g, "");
+        e.target.value = val ? val[0] : "";
+        errorMsg.textContent = "";
+        if (val && idx < boxes.length - 1) {
+          boxes[idx + 1].focus();
+        }
+        if (boxes.every((b) => b.value.length === 1)) {
+          checkPin();
+        }
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          boxes[idx - 1].focus();
+        }
+      });
+    });
+
+    function checkPin() {
+      const entered = boxes.map((b) => b.value).join("");
+      if (entered === CORRECT_PIN) {
+        lockScreen.style.display = "none";
+        giftContent.style.display = "block";
+      } else {
+        errorMsg.textContent = "الرمز غير صحيح، أدخلي يوم عيد حبنا (0903)";
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+        boxes.forEach((b) => (b.value = ""));
+        boxes[0].focus();
+      }
+    }
+
+    function openLightbox(src) {
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    const heartsBg = document.getElementById("heartsBg");
+    const symbols = ["♡", "♥", "❤"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-heart";
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.fontSize = `${14 + Math.random() * 18}px`;
+      span.style.animationDuration = `${7 + Math.random() * 8}s`;
+      span.style.animationDelay = `${Math.random() * 6}s`;
+      heartsBg.appendChild(span);
+    }
+
+    boxes[0].focus();
+  </script>
+</body>
+</html>
